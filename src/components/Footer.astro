@@ -1,0 +1,50 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phones, telegram, email, SOON } from "../data/clinic";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<footer class="site-footer">
+  <div class="wrap axis-grid">
+    <div class="rail">
+      <a class="logo" href="#hero" aria-label="Медіол, медичний центр: на початок сторінки">
+        <img src={`${base}/logo-mediol.svg`} width="192" height="55" alt="" />
+      </a>
+    </div>
+    <div class="content cols">
+      <div>
+        <p class="f-head">Зв’язатися</p>
+        <ul>
+          {phones.map((p) => <li><a class="num" href={p.href}>{p.label}</a></li>)}
+          <li><a href={telegram.href} target="_blank" rel="noopener">Telegram</a></li>
+          <li><a href={email.href}>{email.label}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="f-head">Клініка</p>
+        <ul>
+          <li><a href="#contacts">Адреси і графік</a></li>
+          <li><FutureLink note={SOON}>Про клініку</FutureLink></li>
+          <li><FutureLink note={SOON}>Статті</FutureLink></li>
+          <li><FutureLink note={SOON}>Політика конфіденційності</FutureLink></li>
+        </ul>
+      </div>
+      <p class="legal">Медичний центр «Медіол», Київ.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--space-8) var(--space-7); border-top: 1px solid var(--color-border); font-size: var(--text-small); }
+  .logo { display: inline-block; margin-bottom: var(--space-6); border-radius: var(--radius); }
+  .logo img { width: 154px; height: auto; }
+  .cols { display: grid; gap: var(--space-6); }
+  .f-head { font-weight: 600; margin-bottom: var(--space-2); }
+  ul { display: grid; }
+  li > a, li > :global(.future-link) { display: inline-flex; align-items: center; min-height: 44px; }
+  a { color: var(--color-text); text-decoration: none; }
+  a:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
+  li > :global(.future-link) { color: var(--color-muted); }
+  .legal { color: var(--color-muted); max-width: 48ch; }
+  @media (min-width: 40rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .legal { grid-column: 1 / -1; } }
+  @media (min-width: 64rem) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.2fr); } .legal { grid-column: auto; } .logo { margin: 0; } }
+</style>

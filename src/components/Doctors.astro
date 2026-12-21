@@ -1,0 +1,63 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Portrait from "./Portrait.astro";
+import { founder, team, teamNoPhoto, SOON } from "../data/clinic";
+---
+<section id="doctors" class="axis-section section-pad doctors" data-rec="R-205" aria-labelledby="doctors-title">
+  <div class="wrap axis-grid">
+    <div class="content">
+      <h2 id="doctors-title" class="section-head">Хто вас лікуватиме</h2>
+
+      <article class="founder">
+        <Portrait name={founder.photo} widths={[360, 480]} ratio={480 / 350} alt="Федір Володимирович Олійник, засновник клініки, у білому медичному халаті" sizes="(min-width: 64rem) 480px, 100vw" class="founder-photo" rec="R-212" />
+        <div class="founder-text">
+          <h3 class="founder-name">{founder.name}</h3>
+          <p class="founder-lead">Засновник клініки й автор методики.</p>
+          <p>{founder.roles}</p>
+          <p class="muted">{founder.member}</p>
+        </div>
+      </article>
+
+      <ul class="team" aria-label="Команда лікарів">
+        {team.map((d) => (
+          <li class="doc">
+            <Portrait name={d.photo} widths={[200, 280]} ratio={0.8} alt={`${d.name}, ${d.role.toLowerCase()}`} sizes="(min-width: 75rem) 180px, (min-width: 40rem) 30vw, 45vw" class="doc-photo" />
+            <h3 class="doc-name">{d.name}</h3>
+            <p class="doc-role">{d.role}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="also">Також у команді: {teamNoPhoto.name}, {teamNoPhoto.role}.</p>
+      <FutureLink note={SOON} class="future-more">Усі лікарі</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .doctors { background: var(--color-photo); }
+  .content { display: grid; justify-items: start; }
+  .founder { display: grid; gap: var(--space-5); margin-bottom: var(--space-8); width: 100%; }
+  .founder :global(.founder-photo) { width: 100%; max-width: 480px; height: auto; }
+  .founder-text { display: grid; gap: var(--space-3); max-width: 46ch; align-content: start; }
+  .founder-name { font-size: var(--text-big); }
+  .founder-lead { font-weight: 600; color: var(--color-brand); }
+  .muted { color: var(--color-muted); }
+
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); width: 100%; }
+  .doc { display: grid; align-content: start; gap: var(--space-1); }
+  .doc :global(.doc-photo) { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: var(--space-2); background: var(--color-photo); }
+  .doc-name { font-size: var(--text-body); font-weight: 600; line-height: 1.25; }
+  .doc-role { font-size: var(--text-small); color: var(--color-muted); }
+  .also { margin-block: var(--space-6) var(--space-3); color: var(--color-muted); }
+
+  @media (min-width: 40rem) {
+    .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (min-width: 64rem) {
+    .founder { grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: var(--space-7); align-items: end; }
+    .founder-text { padding-bottom: var(--space-5); }
+  }
+  @media (min-width: 75rem) {
+    .team { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-6) var(--space-5); }
+  }
+</style>

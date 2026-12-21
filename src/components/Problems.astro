@@ -1,0 +1,75 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { zones, SOON } from "../data/clinic";
+---
+<section id="problems" class="axis-section on-brand section-pad problems" data-rec="R-203" aria-labelledby="problems-title">
+  <div class="wrap axis-grid">
+    <h2 id="problems-title" class="content section-head">З чим до нас звертаються</h2>
+  </div>
+  <div class="wrap index" data-index>
+    <span class="marker" aria-hidden="true" data-marker></span>
+    {zones.map((z) => (
+      <div class="axis-grid zone">
+        <h3 class="rail zone-name">{z.zone}</h3>
+        <ul class="content rows">
+          {z.items.map((item) => (
+            <li><FutureLink note={SOON} class="row">{item}</FutureLink></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .index { position: relative; display: grid; gap: var(--space-6); }
+  .zone-name {
+    font-family: var(--font-body); font-size: var(--text-small); font-weight: 600;
+    color: var(--color-gold); line-height: 1.3; margin-bottom: var(--space-2);
+  }
+  .rows { display: grid; }
+  /* Each row is a line across the whole content column: thin divider, arrow at the right edge */
+  .rows li { border-bottom: 1px solid color-mix(in srgb, var(--color-on-brand-muted) 22%, transparent); }
+  .rows :global(.row) {
+    display: flex; justify-content: space-between; gap: var(--space-4); width: 100%; min-height: 48px; padding-block: var(--space-2);
+    font-family: var(--font-display); font-size: var(--text-big); font-weight: 500; line-height: 1.15;
+    color: var(--color-on-brand);
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: .18em;
+    transition: transform 220ms var(--ease-out), text-decoration-color 220ms var(--ease-out);
+  }
+  .rows :global(.row)::after {
+    content: "→"; content: "→" / ""; flex: none; align-self: center;
+    font-family: var(--font-body); font-size: var(--text-title); line-height: 1; color: var(--color-gold);
+    transition: transform 220ms var(--ease-out);
+  }
+  .rows :global(.row:hover), .rows :global(.row:focus-visible) { transform: translateX(8px); text-decoration-color: var(--color-gold); }
+  .rows :global(.row:hover)::after, .rows :global(.row:focus-visible)::after { transform: translateX(-8px); }
+  .rows :global(.row:active) { transform: translateX(4px); }
+
+  /* Motion 3: the gold marker slides along the axis to the row under the pointer or focus (site.ts sets --y and --h) */
+  .marker { display: none; }
+  :global(.js) .marker {
+    display: block;
+    position: absolute; top: 0; left: calc(var(--axis-x) - 3px);
+    width: 6px; height: var(--h, 48px); border-radius: 3px;
+    background: var(--color-gold);
+    transform: translateY(var(--y, 0px)) scaleX(0);
+    transition: transform 220ms var(--ease-out);
+    pointer-events: none;
+  }
+  .index.has-marker .marker { transform: translateY(var(--y, 0px)); }
+
+  @media (min-width: 64rem) {
+    .index { gap: var(--space-7); }
+    .zone-name { font-family: var(--font-display); font-size: var(--text-title); font-weight: 500; margin: 0; padding-top: var(--space-2); text-align: right; }
+  }
+  @media (hover: none) {
+    .rows :global(.row:hover), .rows :global(.row:hover)::after { transform: none; }
+    .marker { transition: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rows :global(.row:hover), .rows :global(.row:focus-visible), .rows :global(.row:active),
+    .rows :global(.row:hover)::after, .rows :global(.row:focus-visible)::after { transform: none; }
+    .marker { transition: none; }
+  }
+</style>

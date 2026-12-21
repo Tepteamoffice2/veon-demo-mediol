@@ -1,0 +1,86 @@
+/* Hallmark · shape: custom (one upright axis) · genre: editorial · theme: custom · job: book · idea: "Пряма вісь: головна стоїть на одній вертикалі від сонця логотипа, читається від шиї до стопи і від консультації до огляду через 12 місяців" · vibe: "рівно, спокійно, фірмове індиго, тепле сонце"
+ * paper: #F9F9FC · accent: #BA443B · display: Piazzolla · body: Geologica · hero: типографський H1 у три рядки по осі, сонце логотипа обрізане правим краєм · nav: якорі + телефон + Записатися · footer: світлий, контакти · imagery: client photos · signature: анатомічний покажчик Шия–Спина–Суглоби–Стопи на індиго з золотою віссю · surface: absolute
+ * axes: light/roman-serif/warm · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, many hand-built states on one page; every control shares one button recipe and one focus rule */
+/* Hallmark · waive 7b · photo surface and on-action ink are #FFFFFF from design/concept.md · the doctors' portraits are shot on pure white and must merge with the section, white text on the red call button is the brand pair */
+/* Hallmark · dismissed 28a · the LCP is the H1 text of the hero; Portrait.astro renders only doctors and facades below the first screen */
+/* Hallmark · answered F3 · the H1 is set by hand in three lines on the axis, balance has nothing left to do there; h2 and h3 carry text-wrap balance */
+/* Hallmark · dismissed F4 · the Telegram action is the outline recipe .btn--line with a transparent fill, only Подзвонити is filled */
+/* Hallmark · waive 77 · nine rows of the problems index and eight directions set as a running index · the rows hang on the axis right of the rail by concept, and directions is the quietest section of the page on purpose */
+/* Hallmark · answered F20 · the directions are a running line of text joined by slashes, not a grid, so the last line length follows the words */
+
+/* Client design tokens: filled ONLY from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* Colour roles (concept.md §8 «Дизайн-система для FULL») */
+  --color-bg: #F9F9FC;            /* paper */
+  --color-surface: #F1F1F7;       /* second surface */
+  --color-photo: #FFFFFF;         /* under doctors' portraits only */
+  --color-text: #16183F;          /* ink */
+  --color-muted: #555878;         /* secondary text, field edges */
+  --color-brand: #292C84;         /* indigo: fields, axis, links, focus on light */
+  --color-accent: #BA443B;        /* action red */
+  --color-accent-hover: #A63A31;
+  --color-accent-ink: #FFFFFF;    /* text on the action red */
+  --color-gold: #EDB244;          /* on indigo only */
+  --color-on-brand: #FFFFFF;
+  --color-on-brand-muted: #D9DAF0;
+  --color-border: #D9DAE8;        /* decorative hairline */
+  --color-shadow: rgb(22 24 63 / 0.08);
+
+  /* Type */
+  --font-display: "Piazzolla Variable", "Piazzolla Fallback", Georgia, serif;
+  --font-body: "Geologica Variable", "Geologica Fallback", system-ui, sans-serif;
+  --text-hero: clamp(2.5rem, -0.923rem + 7.692vw, 6rem);       /* 40 (to 712) → 64 at 1024 → 96 at 1440 */
+  --text-section: clamp(2rem, 1.443rem + 2.286vw, 3.5rem);     /* 32 → 56 */
+  --text-big: clamp(1.625rem, 1.207rem + 1.714vw, 2.75rem);    /* 26 → 44 */
+  --text-months: clamp(3.5rem, 2.757rem + 3.048vw, 5.5rem);    /* 56 → 88 */
+  --text-months-path: clamp(3.5rem, 0.5rem + 8vw, 8.25rem);    /* 56 → 90 at 1024 → 132 at 1440: the path months hold the right edge */
+  --text-index: clamp(1.375rem, 1.1rem + 1vw, 2rem);           /* 22 → 32 */
+  --text-title: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);  /* 22 → 28 */
+  --text-body: clamp(1.0625rem, 1.039rem + 0.095vw, 1.125rem); /* 17 → 18 */
+  --text-small: clamp(0.875rem, 0.852rem + 0.095vw, 0.9375rem);/* 14 → 15 */
+  --leading-display: 1.06;
+  --leading-body: 1.55;
+
+  /* Spacing: 8 px rhythm (concept.md §5) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 160px;
+  --section-gap: clamp(var(--space-8), 2rem + 6vw, var(--space-10));
+
+  /* Grid: 12-column logic, rail = columns 1–2, axis on the 2/3 border */
+  --container: 1360px;
+  --gutter: clamp(20px, 6vw, 120px);
+  --rail: 0px;
+  --rail-gap: 0px;
+  --axis-x: calc(var(--gutter) / -2);   /* from the container's left edge */
+  --axis-w: 2px;
+  --space: var(--gutter);
+
+  /* Shape and motion */
+  --radius: 6px;
+  --control-h: 48px;
+  --control-h-lg: 52px;
+  --header-h: 72px;
+  --bar-h: 64px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --rail: 12rem;
+    --rail-gap: var(--space-8);
+    --axis-x: calc(var(--rail) + var(--rail-gap) / 2);
+    --header-h: 84px;
+  }
+}

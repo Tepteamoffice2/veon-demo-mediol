@@ -1,0 +1,74 @@
+---
+import Icon from "./Icon.astro";
+import Portrait from "./Portrait.astro";
+import { addresses, schedule, phones, telegram, email } from "../data/clinic";
+---
+<section id="contacts" class="axis-section on-brand section-pad contacts" data-rec="R-207" aria-labelledby="contacts-title">
+  <div class="wrap axis-grid">
+    <div class="content">
+      <h2 id="contacts-title" class="section-head">Дві адреси на лівому березі</h2>
+
+      <div class="places">
+        {addresses.map((a) => (
+          <article class="place">
+            <Portrait name={a.photo} widths={[400, 560, 864]} ratio={1.5} alt={a.alt} sizes="(min-width: 64rem) 40vw, 100vw" class="place-photo" rec="R-212" />
+            <h3 class="place-addr">{a.street}</h3>
+            <p class="place-city">Київ{a.district && `, ${a.district}`}</p>
+            <a class="btn btn--line" href={a.map} target="_blank" rel="noopener">
+              <Icon name="pin" />Прокласти маршрут<span class="visually-hidden"> (Google Maps, нова вкладка)</span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="reach">
+        <div class="hours">
+          <h3 class="small-head">Графік роботи</h3>
+          <dl>
+            {schedule.map((s) => (
+              <div class="row"><dt>{s.days}</dt><dd class="num">{s.hours}</dd></div>
+            ))}
+          </dl>
+        </div>
+        <div class="talk">
+          <h3 class="small-head">Запис і питання</h3>
+          <ul class="phones">
+            {phones.map((p) => <li><a class="phone num" href={p.href}>{p.label}</a></li>)}
+          </ul>
+          <div class="talk-actions">
+            <a class="btn btn--call btn--lg" href={phones[0].href}><Icon name="phone" />Подзвонити</a>
+            <a class="btn btn--line btn--lg" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+          </div>
+          <p class="mail"><a class="link" href={email.href}>{email.label}</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .places { display: grid; gap: var(--space-8); }
+  .place { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+  .place .btn { margin-top: auto; }
+  .place :global(.place-photo) { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: var(--space-4); }
+  .place-addr { font-size: var(--text-big); font-weight: 500; }
+  .place-city { color: var(--color-on-brand-muted); margin-bottom: var(--space-3); }
+
+  .reach { display: grid; gap: var(--space-7); margin-top: var(--space-9); padding-top: var(--space-7); border-top: 1px solid var(--color-on-brand-muted); }
+  .small-head { font-family: var(--font-body); font-size: var(--text-body); font-weight: 600; color: var(--color-gold); margin-bottom: var(--space-4); }
+  .hours dl { margin: 0; display: grid; gap: var(--space-2); max-width: 22rem; }
+  .row { display: flex; justify-content: space-between; gap: var(--space-5); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-on-brand-muted); }
+  dt { color: var(--color-on-brand-muted); }
+  dd { margin: 0; font-weight: 500; }
+  .phones { display: grid; gap: var(--space-1); margin-bottom: var(--space-5); }
+  .phone { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-size: var(--text-big); font-weight: 500; color: var(--color-on-brand); text-decoration: none; white-space: nowrap; }
+  .phone:hover { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: .15em; }
+  .talk-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .mail { margin-top: var(--space-5); }
+  .mail .link { display: inline-flex; align-items: center; min-height: 44px; }
+
+  @media (min-width: 64rem) {
+    .places { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); }
+    .reach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  }
+</style>

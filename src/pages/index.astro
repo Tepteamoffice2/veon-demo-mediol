@@ -1,0 +1,59 @@
+---
+// Homepage of the «Медіол» demo: design/concept.md («Пряма вісь»), ux/demo-home.md, facts from veon/client.json.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Problems from "../components/Problems.astro";
+import Method from "../components/Method.astro";
+import Path from "../components/Path.astro";
+import Doctors from "../components/Doctors.astro";
+import Prices from "../components/Prices.astro";
+import Directions from "../components/Directions.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import { addresses, phones, schedule } from "../data/clinic";
+
+const title = "Лікування хребта і суглобів без операції в Києві | Медіол";
+const description = "Безопераційне лікування хребта й суглобів за авторською методикою лікаря Ф. В. Олійника. Дві адреси на лівому березі Києва. Запис за телефоном.";
+
+// Example MedicalClinic markup (full Physician/Service markup is R-104, FULL). C-020 schedule.
+const days: Record<string, string[]> = {
+  "Пн, Ср, Пт": ["Monday", "Wednesday", "Friday"],
+  "Вт, Чт": ["Tuesday", "Thursday"],
+  "Сб": ["Saturday"],
+};
+const hours = schedule
+  .filter((s) => s.days in days)
+  .map((s) => {
+    const [opens, closes] = s.hours.split("–");
+    return { "@type": "OpeningHoursSpecification", dayOfWeek: days[s.days], opens, closes };
+  });
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "MedicalClinic",
+  name: "Медіол, медичний центр",
+  medicalSpecialty: ["Orthopedic", "Musculoskeletal", "Neurologic", "Dermatologic"],
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  email: "info@mediol.com.ua",
+  location: addresses.map((a) => ({
+    "@type": "Place",
+    address: { "@type": "PostalAddress", streetAddress: a.street, addressLocality: "Київ", addressCountry: "UA" },
+  })),
+  openingHoursSpecification: hours,
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Problems />
+  <Method />
+  <Path />
+  <Doctors />
+  <Prices />
+  <Directions />
+  <Contacts />
+  <Footer slot="footer" />
+  <ActionBar slot="footer" />
+</Base>

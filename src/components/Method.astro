@@ -1,0 +1,51 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { formula, SOON } from "../data/clinic";
+---
+<section id="method" class="axis-section section-pad method" data-rec="R-204" aria-labelledby="method-title">
+  <div class="wrap axis-grid">
+    <div class="content">
+      <h2 id="method-title" class="section-head">Авторська методика Федора Олійника</h2>
+      <p class="statement">Безопераційне лікування хребта і суглобів за власною методикою засновника клініки.</p>
+      <ol class="formula" aria-label="З чого складається лікування">
+        {formula.map((f, i) => (
+          <li>{i > 0 && <span class="plus" aria-hidden="true">+</span>}<span>{f}</span></li>
+        ))}
+      </ol>
+      <p class="author">Автор методики — провідний лікар ортопед-травматолог, вертебролог, лікар вищої категорії Федір Володимирович Олійник.</p>
+      <FutureLink note={SOON} class="future-more">Детальніше про методику</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .content { display: grid; justify-items: start; }
+  .statement { font-family: var(--font-display); font-size: var(--text-big); line-height: 1.2; font-weight: 500; max-width: 26ch; }
+  .formula {
+    margin-block: var(--space-7);
+    display: grid; gap: var(--space-1);
+    font-family: var(--font-display); font-size: var(--text-title); line-height: 1.25;
+    color: var(--color-brand);
+  }
+  .formula li { display: flex; align-items: baseline; gap: var(--space-3); }
+  .formula li:first-child { font-weight: 600; }
+  .plus { color: var(--color-muted); font-weight: 600; width: 1ch; }
+  .formula li:first-child::before { content: ""; width: 1ch; }
+  .author { max-width: 60ch; color: var(--color-muted); margin-bottom: var(--space-4); }
+  @media (min-width: 64rem) {
+    .formula { font-size: var(--text-big); margin-block: var(--space-8); }
+  }
+  /* Wide screens: the heading runs across, the formula sits in the right column next to the statement */
+  @media (min-width: 80rem) {
+    .content { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); align-items: start; }
+    .content > :not(.formula) { grid-column: 1; }
+    .content > .section-head { grid-column: 1 / -1; max-width: none; }
+    .statement { margin-bottom: var(--space-7); }
+    .formula {
+      grid-column: 2; grid-row: 2 / span 3; margin-block: 0;
+      padding-left: var(--space-6); border-left: var(--axis-w) solid var(--color-border);
+      font-size: var(--text-index); gap: var(--space-3);
+    }
+    .formula li { white-space: nowrap; }
+  }
+</style>

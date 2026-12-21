@@ -1,0 +1,76 @@
+---
+import { steps, months } from "../data/clinic";
+---
+<section id="path" class="axis-section section-pad path" data-rec="R-204" aria-labelledby="path-title">
+  <div class="wrap axis-grid">
+    <h2 id="path-title" class="content section-head">Від консультації до огляду через рік</h2>
+  </div>
+  <div class="wrap steps-wrap">
+    <span class="fill" aria-hidden="true" data-reveal></span>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li class="axis-grid step">
+          <div class="content">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))}
+      <li class="axis-grid step step--last">
+        <div class="content">
+          <h3>Контрольні огляди</h3>
+          <p class="months" data-reveal-group>
+            <span class="months-word">через</span>
+            <span class="months-nums num">
+              {months.map((m, i) => (
+                <span class="m" data-reveal style={`--reveal-delay:${200 + i * 120}ms`}>{m}{i < months.length - 2 ? "," : ""}{i === months.length - 2 ? " і" : ""}</span>
+              ))}
+            </span>
+            <span class="months-word">місяців</span>
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .path { background: var(--color-surface); --axis-color: var(--color-border); }
+  .steps-wrap { position: relative; }
+  .steps { display: grid; gap: var(--space-7); }
+  .step { position: relative; }
+  .step::before {
+    content: ""; position: absolute; top: .55em; left: calc(var(--axis-x) - 9px);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--color-surface); border: 3px solid var(--color-brand);
+    font-size: var(--text-title);
+  }
+  .step h3 { margin-bottom: var(--space-2); }
+  .step p { color: var(--color-muted); max-width: 46ch; }
+
+  .months { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-4); row-gap: var(--space-1); margin-top: var(--space-3); color: var(--color-text); max-width: none; }
+  .step p.months { color: var(--color-text); max-width: none; }
+  .months-word { font-size: var(--text-body); color: var(--color-muted); }
+  .months-nums { display: inline-flex; flex-wrap: wrap; column-gap: var(--space-4); font-family: var(--font-display); font-size: var(--text-months-path); font-weight: 600; line-height: 1; color: var(--color-brand); }
+  @media (min-width: 64rem) { .months-nums { column-gap: var(--space-6); } }
+  .m { display: inline-block; white-space: nowrap; }
+
+  /* Motion 4: the path fills with indigo from the top when the section enters the viewport */
+  .fill {
+    position: absolute; top: 0; bottom: 0; left: calc(var(--axis-x) - 1px); width: var(--axis-w);
+    background: var(--color-brand); transform-origin: top;
+    transition: transform 800ms var(--ease-out);
+  }
+  :global(.js .fill:not(.is-visible)) { opacity: 1; transform: scaleY(0); }
+
+  @media (min-width: 64rem) {
+    .steps { gap: var(--space-8); }
+  }
+  @media (max-width: 40rem) {
+    .m { transition-delay: 0ms !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill { transition: none; }
+    :global(.js .fill:not(.is-visible)) { transform: none; }
+  }
+</style>

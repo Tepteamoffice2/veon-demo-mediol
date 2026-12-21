@@ -1,0 +1,139 @@
+---
+import Icon from "./Icon.astro";
+import { nav, phones, telegram, addresses } from "../data/clinic";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<header class="site-header" data-header data-rec="R-201,R-213">
+  <div class="wrap bar">
+    <a class="logo" href="#hero" aria-label="Медіол, медичний центр: на початок сторінки">
+      <img src={`${base}/logo-mediol.svg`} width="192" height="55" alt="" />
+    </a>
+    <nav class="nav" aria-label="Розділи головної">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="phone num" href={phones[0].href}>{phones[0].label}</a>
+      <a class="btn btn--call book" href={phones[0].href} aria-label={`Записатися телефоном ${phones[0].label}`}>
+        <Icon name="phone" /><span class="book-label">Записатися</span>
+      </a>
+      <a class="icon-btn call-mini" href={phones[0].href} aria-label={`Подзвонити ${phones[0].label}`}>
+        <Icon name="phone" />
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
+        Меню
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu on-brand" id="mobile-menu" hidden data-menu>
+    <div class="wrap mm-inner">
+      <div class="mm-top">
+        <span class="mm-title">Меню</span>
+        <button class="icon-btn mm-close" type="button" aria-label="Закрити меню" data-menu-close>
+          <Icon name="close" />
+        </button>
+      </div>
+      <nav aria-label="Розділи головної, мобільне меню">
+        <ul class="mm-nav">
+          {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="mm-contacts">
+        {phones.map((p) => <a class="mm-phone num" href={p.href}>{p.label}</a>)}
+        <a class="btn btn--line" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Telegram</a>
+        <p class="mm-addr">Київ, {addresses[0].street}<br />Київ, {addresses[1].street}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    height: var(--header-h);
+    background: var(--color-bg);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .site-header.is-scrolled { border-bottom-color: var(--color-border); box-shadow: 0 6px 18px -12px var(--color-shadow); }
+  .bar { height: 100%; display: flex; align-items: center; gap: var(--space-5); }
+  .logo { display: block; flex: none; border-radius: var(--radius); }
+  .logo img { width: 132px; height: auto; transform-origin: left center; transition: transform var(--dur-fast) var(--ease-out); }
+  .is-scrolled .logo img { transform: scale(.88); }
+
+  .nav { display: none; }
+  .nav ul { display: flex; gap: var(--space-5); }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--color-text); text-decoration: none; font-size: var(--text-small); font-weight: 500; white-space: nowrap;
+    background: linear-gradient(var(--color-brand), var(--color-brand)) left bottom / 0 2px no-repeat;
+    transition: background-size var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .nav a:hover { color: var(--color-brand); background-size: 100% 2px; }
+
+  .actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
+  .phone { display: none; color: var(--color-text); font-weight: 600; text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; }
+  .phone:hover { color: var(--color-brand); text-decoration: underline; text-underline-offset: .2em; }
+  .book { display: none; }
+
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: var(--radius); border: 0; padding: 0;
+    background: var(--color-accent); color: var(--color-accent-ink); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .icon-btn:hover { background: var(--color-accent-hover); }
+  .icon-btn:active { transform: scale(.96); }
+  .icon-btn :global(svg) { width: 22px; height: 22px; }
+  .menu-btn {
+    min-height: 44px; padding: 0 var(--space-4);
+    border: 2px solid var(--color-brand); border-radius: var(--radius); background: transparent;
+    color: var(--color-brand); font: 500 var(--text-small)/1 var(--font-body); cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .menu-btn:hover { background: var(--color-brand); color: var(--color-on-brand); }
+  .menu-btn:active { transform: scale(.98); }
+  :global(html:not(.js)) .menu-btn { display: none; }
+
+  /* Full-screen menu (390) */
+  .mobile-menu { position: fixed; inset: 0; z-index: 60; overflow-y: auto; }
+  .mobile-menu[hidden] { display: none; }
+  .mm-inner { min-height: 100%; display: flex; flex-direction: column; gap: var(--space-6); padding-block: var(--space-4) var(--space-7); }
+  .mm-top { display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--header-h) - var(--space-4)); }
+  .mm-title { font-family: var(--font-display); font-size: var(--text-title); }
+  .mm-close { background: transparent; color: var(--color-on-brand); border: 2px solid var(--color-on-brand-muted); }
+  .mm-close:hover { background: var(--color-on-brand); color: var(--color-brand); }
+  .mm-nav { display: grid; gap: var(--space-1); }
+  .mm-nav a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-size: var(--text-big); text-decoration: none; color: var(--color-on-brand); }
+  .mm-nav a:hover { color: var(--color-gold); }
+  .mm-contacts { display: grid; gap: var(--space-3); justify-items: start; padding-top: var(--space-5); border-top: 1px solid var(--color-on-brand-muted); }
+  .mm-phone { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-title); font-weight: 600; color: var(--color-on-brand); text-decoration: none; }
+  .mm-addr { color: var(--color-on-brand-muted); font-size: var(--text-small); }
+
+  @media (min-width: 30rem) { .logo img { width: 154px; } }
+  @media (min-width: 64rem) {
+    .nav { display: block; }
+    .book { display: inline-flex; }
+    .call-mini, .menu-btn, .mobile-menu { display: none !important; }
+    .logo img { width: 168px; }
+    .phone { display: inline-flex; font-size: var(--text-small); }
+  }
+  /* 1024–1279: the number stays visible as text, the call button folds to its icon (name kept via aria-label) */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .bar { gap: var(--space-4); }
+    .nav ul { gap: var(--space-4); }
+    .logo img { width: 154px; }
+    .book { width: 44px; min-height: 44px; padding: 0; }
+    .book-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
+  @media (min-width: 80rem) {
+    .phone { font-size: var(--text-body); margin-right: var(--space-4); }
+    .nav ul { gap: var(--space-6); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-scrolled .logo img { transform: none; }
+    .icon-btn:active, .menu-btn:active { transform: none; }
+  }
+</style>

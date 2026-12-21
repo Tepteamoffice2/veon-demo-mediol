@@ -1,0 +1,95 @@
+---
+import Icon from "./Icon.astro";
+import { phones, telegram, addresses } from "../data/clinic";
+import sunRaw from "../../public/sun.svg?raw";
+// The sun from the client's own logo SVG (viewBox cropped to the mark, not redrawn). Inline, so it never becomes the LCP.
+const sun = sunRaw
+  .replace(/<\?xml[^>]*>/, "")
+  .replace("<svg ", '<svg class="sun-mark" role="presentation" aria-hidden="true" focusable="false" ');
+---
+<section id="hero" class="hero axis-section" data-rec="R-202,R-212" aria-labelledby="hero-title">
+  <div class="sun logo-mark" aria-hidden="true" set:html={sun} />
+  <div class="wrap axis-grid hero-grid">
+    <div class="content hero-main">
+      <h1 id="hero-title">
+        <span class="l l1">Лікування хребта</span><br />
+        <span class="l l2">і суглобів</span><br />
+        <span class="l l3">без операції</span>
+      </h1>
+      <p class="lede">За авторською методикою засновника клініки, лікаря-вертебролога Федора Олійника.</p>
+      <div class="cta" data-rec="R-201">
+        <a class="btn btn--call btn--lg" href={phones[0].href}><Icon name="phone" />Подзвонити</a>
+        <a class="btn btn--line btn--lg" href={telegram.href} target="_blank" rel="noopener"><Icon name="telegram" />Написати в Telegram</a>
+      </div>
+    </div>
+    <div class="rail hero-addr">
+      <p class="addr-city">Київ, лівий берег</p>
+      <ul>
+        {addresses.map((a) => <li><a href="#contacts">{a.street}</a></li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --sun: 140px;
+    overflow: clip;
+    padding-top: calc(var(--sun) + var(--space-3));
+    padding-bottom: var(--space-8);
+  }
+  .sun {
+    position: absolute; z-index: -1;
+    top: var(--space-3); right: calc(var(--sun) * -0.2);
+    width: var(--sun); height: var(--sun);
+  }
+  .hero-main { display: grid; gap: var(--space-5); }
+  h1 { font-size: var(--text-hero); font-weight: 600; letter-spacing: -0.01em; line-height: 1.04; }
+  .l { display: inline; }
+  .sun :global(svg) { width: 100%; height: 100%; }
+  .lede { max-width: 44ch; color: var(--color-muted); font-size: var(--text-body); }
+  .cta { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
+  .cta .btn { width: 100%; }
+  .hero-addr { margin-top: var(--space-6); font-size: var(--text-small); }
+  .addr-city { color: var(--color-muted); }
+  .hero-addr ul { display: grid; }
+  .hero-addr a {
+    display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap;
+    color: var(--color-text); font-weight: 500; text-decoration: underline; text-decoration-color: var(--color-border); text-underline-offset: .25em;
+  }
+  .hero-addr a:hover { text-decoration-color: var(--color-brand); color: var(--color-brand); }
+
+  /* Motion 1: the headline lines settle onto the axis (text visible from the first frame).
+     Wide screens only: on a phone the lines stay one inline text block, so the whole H1 is the LCP element. */
+  .l1 { --dx: -12px; } .l2 { --dx: 8px; } .l3 { --dx: -4px; }
+  .l2 { animation-delay: 60ms; } .l3 { animation-delay: 120ms; }
+  @keyframes settle { from { transform: translateX(var(--dx)); } to { transform: none; } }
+
+  /* Motion 2: the axis grows down from the top; on wide screens the sun turns once */
+  .hero::before { transform-origin: top; animation: grow 900ms var(--ease-out) both; }
+  @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
+  @keyframes turn { from { transform: rotate(-30deg); } to { transform: none; } }
+
+  @media (min-width: 40rem) {
+    .cta { display: flex; flex-wrap: wrap; }
+    .cta .btn { width: auto; }
+  }
+  @media (min-width: 64rem) {
+    .hero {
+      --sun: clamp(22rem, 4rem + 30vw, 32.5rem);
+      padding-block: var(--space-9) var(--space-7);
+      min-height: min(calc(100svh - var(--header-h) - var(--space-2)), 52rem);
+      display: flex; align-items: center;
+    }
+    .hero > .wrap { width: min(100% - 2 * var(--gutter), var(--container)); }
+    .sun { top: 50%; right: calc(var(--sun) * -0.58); margin-top: calc(var(--sun) * -0.5); animation: turn 900ms var(--ease-out) both; }
+    .hero-grid { align-items: end; }
+    .hero-main { grid-row: 1; gap: var(--space-6); }
+    .hero-addr { grid-row: 1; margin: 0; padding-bottom: var(--space-1); }
+    .l1 { --dx: -24px; } .l2 { --dx: 16px; } .l3 { --dx: -8px; }
+    .l { display: inline-block; animation: settle 700ms var(--ease-out) both; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .l, .hero::before, .sun { animation: none; }
+  }
+</style>

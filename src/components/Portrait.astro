@@ -1,0 +1,20 @@
+---
+// Client photo: pre-built WebP set in public/img (<name>-<width>.webp), fixed width/height, lazy below the fold.
+interface Props { name: string; widths: number[]; ratio: number; alt: string; sizes: string; class?: string; rec?: string; }
+const { name, widths, ratio, alt, sizes, class: cls, rec } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const largest = Math.max(...widths);
+const srcset = widths.map((w) => `${base}/img/${name}-${w}.webp ${w}w`).join(", ");
+---
+<img
+  class={cls}
+  src={`${base}/img/${name}-${largest}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={largest}
+  height={Math.round(largest / ratio)}
+  alt={alt}
+  loading="lazy"
+  decoding="async"
+  data-rec={rec}
+/>

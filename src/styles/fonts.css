@@ -1,0 +1,18 @@
+/* Self-hosted variable fonts come from @fontsource-variable (imported in Base.astro).
+   Metric-matched local fallbacks keep the swap from moving the layout (CLS 0). */
+@font-face {
+  font-family: "Piazzolla Fallback";
+  src: local("Georgia");
+  size-adjust: 100%;
+  ascent-override: 111%;
+  descent-override: 31%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geologica Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 104.3%;
+  ascent-override: 93.5%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+}
